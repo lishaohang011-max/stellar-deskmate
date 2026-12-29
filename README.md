@@ -102,7 +102,7 @@ node --test tests/status-adapter.test.cjs
 
 仅发布源码和测试素材。配置、登录目录、导出聊天、个人截图和运行日志请留在本机。代码使用 MIT 许可证。
 
-主背景为项目最初生成的黑白月面图。通行证、头像和内嵌字体来自用户提供的《静海回声.html》。发布前应单独核对素材与字体的许可，代码许可证不代替素材许可。
+主背景为项目最初生成的黑白月面图。通行证和头像来自项目提供的《静海回声.html》。内嵌字体随附各自的 SIL 开源字体许可证。[Orbitron](native/lunar/licenses/Orbitron-OFL.txt) · [Rajdhani](native/lunar/licenses/Rajdhani-OFL.txt)
 
 ## 窗口、内存与项目目录
 

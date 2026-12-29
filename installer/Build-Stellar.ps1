@@ -33,6 +33,7 @@ foreach ($folder in @('deskmate', 'native', 'scripts')) {
 }
 [void][IO.Directory]::CreateDirectory((Join-Path $payload 'installer'))
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Launch-Stellar.ps1') -Destination (Join-Path $payload 'installer')
+Copy-Item -LiteralPath (Join-Path $root 'native\lunar\licenses') -Destination (Join-Path $payload 'native\lunar') -Recurse
 
 Expand-Archive -LiteralPath (Join-Path $Dependencies 'python.zip') -DestinationPath $pythonDir
 $pathFile = @(Get-ChildItem -LiteralPath $pythonDir -Filter 'python*._pth')
