@@ -4,6 +4,17 @@ Windows 桌面账号管理器。支持 Codex、WorkBuddy 和独立的 AI 网页�
 
 ![月面工作台，使用模拟账号](docs/lunar-preview.png)
 
+## 安装恒星
+
+在 [GitHub Releases](https://github.com/lishaohang011-max/stellar-deskmate/releases/latest) 下载 `Stellar-Setup-0.1.0-win-x64.exe`，双击安装。安装完成后可以从开始菜单打开恒星，也可以在安装时勾选桌面快捷方式。
+
+- 支持 Windows 10/11 x64，安装到当前用户目录。Python、Node.js 和 WebView2 SDK 随安装包提供。
+- Codex 多开功能需要官方 Codex Windows 桌面版。首次启动会自动查找已安装的 Codex。月面界面使用系统的 Microsoft Edge WebView2 Runtime。
+- 当前安装包没有代码签名。可使用同一发布页的 SHA-256 文件核对下载。
+- 应用数据保存在当前用户的本地应用数据目录下。卸载程序时会保留这些数据。
+
+项目源码采用 [MIT 许可证](LICENSE)。
+
 ## 共享任务与账号切换
 
 配置文件旁存在 `independent.flag` 时，恒星跳过项目合并和侧栏同步。另有 `receive-B-in-A.flag` 时，从恒星或桌面「Codex A（接收 B）」启动的 A 能读取 B 未归档的本地任务。B 退出后，A 仍从 B 的本地记录读取。B 中归档后，相应条目从 A 的共享视图消失。A 已经接续的新任务仍由 A 保存。直接从官方应用入口启动不会加载接收功能。
@@ -59,7 +70,7 @@ Codex 每张卡都能单独「显示窗口」。在官方客户端中换号后�
 
 [账号管理预览](docs/accounts.png) · [共享任务预览](docs/task-pass.png) · [多账号滚动预览](docs/more-accounts.png)
 
-## 第一次运行
+## 从源码运行
 
 月面界面需要 64 位 Windows 和 Edge WebView2 Runtime。首次构建从 NuGet 获取锁定版本的 WebView2 SDK 并验证 SHA-256，仅把运行所需的文件放入私有运行目录。可加 -Classic 跳过下载，仅编译经典界面。
 
