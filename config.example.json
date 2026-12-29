@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "codex": "C:/path/to/codex.exe",
+  "stateDir": "C:/DeskmatePrivate/runtime",
+  "host": "127.0.0.1",
+  "port": 0,
+  "requestTimeout": 90,
+  "nativeStatus": true,
+  "profiles": {
+    "A": {"home": "C:/CodexProfiles/A/.codex", "app": "C:/path/to/official/ChatGPT.exe", "electronData": "C:/DeskmatePrivate/windows/A"},
+    "B": {"home": "C:/CodexProfiles/B/.codex", "app": "C:/path/to/official/ChatGPT.exe", "electronData": "C:/DeskmatePrivate/windows/B"}
+  }
+}

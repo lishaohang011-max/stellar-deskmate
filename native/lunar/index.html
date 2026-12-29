@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+<title>恒星 · 账号工作台</title>
+<link rel="stylesheet" href="scene.css"><link rel="stylesheet" href="app.css">
+<style>header [data-open="activity"][hidden]{display:none!important}</style>
+<body>
+<div class="landscape"></div>
+<header>
+  <div class="brand"><img src="star.svg" alt=""><div>恒星<small>STELLAR</small></div></div>
+  <nav>
+    <button class="selected" id="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg> 工作总览</button>
+    <button data-open="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg> 账号管理</button>
+    <button data-open="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.173 8.18 11-5a2 2 0 0 1 2.647.993L18.56 8"/><path d="M6 10V8"/><path d="M6 14v1"/><path d="M6 19v2"/><rect x="2" y="8" width="20" height="13" rx="2"/></svg> 自动同步</button>
+  </nav>
+  <div class="tools">
+    <button id="sound" aria-label="开启音效" title="开启音效"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg></button>
+    <button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    <button data-open="settings" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+</header>
+<main>
+<div class="workspace"><div class="intro"><div class="label" id="hint">WORKSPACE</div><h1 id="phase">账号工作台</h1></div>
+<div class="controls"><div class="switcher"><button id="rowPick">全选本行</button><span id="timer">00:00</span></div><div class="filters"><input type="search" id="find" placeholder="搜索名称、编号或平台" aria-label="搜索工作台"><select id="workFilter" aria-label="筛选状态"><option value="all">全部账号</option><option value="active">运行中</option><option value="off">未启动</option><option value="picked">已选择</option></select></div></div></div><div class="deck"><div class="guide"><span id="range"></span><button id="quickAdd" title="添加预设" aria-label="添加预设">＋</button><div id="pages"><button id="prev" title="上一行">↑</button><span>第</span><select id="jump" aria-label="跳到第几行"></select><span id="total"></span><button id="next" title="下一行">↓</button></div></div>
+<div id="members" tabindex="0" role="region" aria-label="账号列表"></div></div>
+</main>
+<footer><div class="glass info">
+<div><small>已选账号 / SELECTED</small><b id="chosen">00</b></div>
+<button id="process" class="location"><i></i><div><small>运行实例 / ACTIVE</small><b id="running">查看后台</b></div></button>
+<button id="refresh"><div><small>登录核验 / CHECK</small><b id="check">刷新状态</b></div></button>
+<button id="shutdown"><div><small>窗口管理 / WINDOWS</small><b>退出所选 ↗</b></div></button>
+</div>  <button class="cta" id="launch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg><div><strong>启动所选</strong><small>LAUNCH</small></div></button>
+</footer>
+<dialog id="activity">
+<button class="close" aria-label="关闭">×</button>
+<div class="label">STELLAR　 /　 SHARED WORKSPACE</div>
+<div class="hubHead"><h2>自动同步</h2><span id="hubCount"></span><button id="oldLibrary">导入与导出 ↗</button></div>
+<div class="hubBody">
+<section class="hubLeft"><div class="hubSearch"><input id="hubQuery" type="search" placeholder="搜索所有账号的聊天、文件夹" aria-label="搜索共享任务"><button id="hubReload" title="刷新目录">↻</button></div>
+<select id="hubProject" aria-label="项目目录"><option value="">全部项目</option></select>
+<div id="hubItems"></div></section>
+<section class="hubRight">
+<div class="hubHead"><strong id="hubTitle">选择一条聊天</strong><span id="hubState">等待选择</span></div>
+<div id="hubPath"></div>
+<pre id="hubLog">这里显示所选聊天最近写入的文字。切换账号时不需要退出原账号。</pre>
+<div class="hubHead" id="handoffBar"><span>接续账号</span><select id="hubTarget" aria-label="接续账号"></select><button id="hubSwitch" class="mini">打开账号 ↗</button></div>
+<div class="hubHead"><span id="hubInfo" role="status">聊天记录只在本机读取</span><button class="mini primary" id="hubStart" disabled>接着做 →</button></div>
+</section></div>
+</dialog>
+<dialog id="handoff"><button class="close" aria-label="关闭">×</button><div class="label">CONTINUE　 /　 CODEX</div><h2 id="sendTitle">接续任务</h2>
+<p id="sendPath"></p><label for="sendContext">随新任务发送的近期文字，可编辑或清空</label>
+<textarea id="sendContext" maxlength="12000" spellcheck="false"></textarea>
+<textarea id="sendPrompt" aria-label="本次请求" maxlength="3000" placeholder="这次需要做什么？"></textarea>
+<div class="hubHead"><label><input type="checkbox" id="sendWrite">允许修改项目文件</label><button class="mini primary" id="sendNow">确认发送</button></div>
+<p>将用所选账号启动新的 Codex CLI 任务，消耗该账号额度。默认只读。请核对目录并移除敏感内容。</p></dialog>
+<dialog id="ticket">
+  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="label">STELLAR  /  TRANSFER</div>
+  <h1>TASK<br><span>PASS</span></h1>
+  <h2>共享任务</h2>
+  <p>从本机聊天中选择内容，交给另一个账号接续。</p>
+  <div class="perks"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.341 6.484A10 10 0 0 1 10.266 21.85"/><path d="M3.659 17.516A10 10 0 0 1 13.74 2.152"/><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/></svg> 本机读取</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg> 预览内容</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></svg> 导出文档</div></div>
+  <button class="cta" id="activate">打开任务库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+</dialog><dialog id="team">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">ACCOUNT CONTROL</div><h2>账号管理</h2><div class="row"><input id="search" type="search" placeholder="搜索名称、编号或平台"><button class="mini" id="scan">识别 AI</button><button class="mini primary" id="add">＋ 添加账号</button></div>
+<div id="all"></div><div class="foot"><span id="matched"></span><button id="removed">已删除账号</button></div></dialog>
+<dialog id="providers"><button class="close" aria-label="关闭">×</button><div class="label">AI DIRECTORY</div><h2>添加预设</h2><p id="scanResult"></p><div id="catalog"></div><p>网页账号使用独立窗口。登录后可点「读取账号提示」，仅检查官网账号按钮的公开标签。若平台限制内嵌登录，可另用系统浏览器，其会话独立管理。</p></dialog>
+<dialog id="account">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">INSTANCE</div><h2>账号详情</h2><p id="identity"></p><div id="ops"></div></dialog>
+<dialog id="edit">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">PROFILE</div><h2>账号名称</h2><form id="editor"><input id="value" required maxlength="40" placeholder="输入账号名称"><button class="mini primary">保存</button></form></dialog>
+<dialog id="audit">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">PROCESS MONITOR</div><h2>后台实例</h2><pre id="report"></pre><button class="line" id="recheck">重新检测 ↻</button></dialog>
+<dialog id="library">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">TASK LIBRARY</div><h2>共享任务</h2><div class="row"><select id="source" aria-label="聊天来源"></select><input type="search" id="filter" placeholder="搜索本地聊天"></div><div class="split"><div id="tasks"></div><pre id="preview"></pre></div><div class="row"><button class="mini" id="import">导入文件</button><span id="note"></span><button class="mini primary" id="save" disabled>导出 Markdown</button></div></dialog>
+<dialog id="ask">  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><div class="label">CONFIRM</div><h2>操作确认</h2><p id="question"></p><div class="row"><button class="mini" id="cancel">取消</button><button class="mini primary" id="confirm">确定</button></div></dialog>
+<dialog id="sidebarReport"><button class="close" aria-label="关闭">×</button><div class="label">CODEX PROJECTS</div><h2>左侧项目核对</h2><pre id="sidebarText"></pre><p>按窗口中可见的项目名称和数量检查。若有缺项，请先展开项目栏。若仍显示旧列表，请保存任务，完全退出对应客户端后从恒星重新打开。</p><button class="line" id="verifyProjects">重新核对窗口 ↻</button></dialog>
+<dialog id="settings">
+  <button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="label">PREFERENCES</div><h2>控制台设置</h2>
+  <label>界面音效<input type="checkbox" id="audio"></label>
+  <label>场景动态<input type="checkbox" id="motion" checked></label>
+<label>启动倒计时<select id="duration"><option value="0">直接启动</option><option value="3">3 秒</option><option value="8">8 秒</option><option value="15">15 秒</option><option value="30">30 秒</option></select></label>
+<button class="line" id="syncProjects" hidden>同步 Codex 左侧项目 <span>↗</span></button>
+<button class="line" id="classic">切换到经典界面 <span>↗</span></button>
+<p>最小化后可从托盘恢复。请在对应账号中打开或新建聊天。</p>
+</dialog>
+<div role="status" id="toast"></div>
+<script src="sound.js"></script><script src="app.js"></script><script src="activity.js"></script></body></html>
